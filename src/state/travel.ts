@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { endVisit } from '../lib/api';
+import { HOME } from '../lib/host';
 import { preload } from '../worlds';
 import { isWorld, useStore, type World } from './store';
 
@@ -68,7 +69,7 @@ export async function logOut() {
     return;
   }
   await gsap.to(stage, { veil: 1, duration: 0.5, ease: 'power2.inOut' });
-  location.replace('/');
+  location.replace(HOME);
 }
 
 export function worldFromHash(): World {

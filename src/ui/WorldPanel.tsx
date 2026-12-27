@@ -4,6 +4,7 @@ import { SOUL_LETTERS } from '../content/letters';
 import { CATEGORIES, type Category, POEMS, type Passage, poemOfTheDay, searchPoems } from '../content/poems';
 import { CLUSTERS, DERVISH_THOUGHTS, REFLECTIONS, REFLECTION_THEMES } from '../content/reflections';
 import { unfold } from '../lib/api';
+import { HOME } from '../lib/host';
 import { pickOther } from '../lib/random';
 import { useStore } from '../state/store';
 import { signals } from '../state/signals';
@@ -356,7 +357,7 @@ function Gate() {
           {hint && failure === 'wrong' && <p className="mt-2 font-body text-lg italic">{hint}</p>}
         </div>
         {failure === 'no_visit' ? (
-          <button type="button" className="invite mt-6 w-full" onClick={() => location.assign('/')}>
+          <button type="button" className="invite mt-6 w-full" onClick={() => location.assign(HOME)}>
             Return to the entrance
           </button>
         ) : (

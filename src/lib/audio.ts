@@ -1,3 +1,5 @@
+import { HOME } from './host';
+
 /** Background music: public/music/song.mp3, looped. Nothing is downloaded until the visitor presses play. */
 class Music {
   private ctx: AudioContext | null = null;
@@ -9,7 +11,7 @@ class Music {
 
   private build() {
     this.ctx = new AudioContext();
-    this.song = new Audio('/music/song.mp3');
+    this.song = new Audio(`${HOME}music/song.mp3`);
     this.song.loop = true;
     this.master = this.ctx.createGain();
     this.master.gain.value = 0;

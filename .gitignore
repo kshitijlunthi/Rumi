@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-pages/
 *.log
 
 # Secrets and personal details. Never commit these.

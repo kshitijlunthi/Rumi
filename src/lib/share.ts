@@ -1,5 +1,6 @@
 import type { Passage } from '../content/poems';
 import { useStore } from '../state/store';
+import { HOME } from './host';
 
 export const credit = (p: Passage) =>
   p.kind === 'rumi' ? `Rumi, ${p.source}` : 'Original writing, inspired by Rumi';
@@ -18,7 +19,7 @@ export async function copyPassage(p: Passage) {
 export async function sharePassage(p: Passage) {
   if (!navigator.share) return copyPassage(p);
   try {
-    await navigator.share({ title: p.title ?? p.theme, text: asText(p), url: location.origin });
+    await navigator.share({ title: p.title ?? p.theme, text: asText(p), url: location.origin + HOME });
   } catch (error) {
     if ((error as DOMException).name !== 'AbortError') await copyPassage(p);
   }

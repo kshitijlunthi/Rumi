@@ -82,7 +82,7 @@ const go = async (world: string) => {
 };
 
 try {
-  await page.goto(base);
+  await page.goto(`${base}/`);
   await settled();
   if (run('entry')) {
     await sleep(1500);
@@ -235,7 +235,7 @@ try {
     await go('garden');
     await button('Log out');
     check('logging out returns to the entrance', await sees('ENTER THE UNIVERSE', 20_000));
-    check('the visit is over', !((await page.evaluate(`fetch('/api/visit').then((r) => r.json())`)) as { active: boolean }).active);
+    check('the visit is over', !((await page.evaluate(`fetch('/api/visit').then((r) => r.json()).catch(() => ({ active: false }))`)) as { active: boolean }).active);
     await page.goto(`${base}/#/poetry`);
     await page.reload();
     check('a link inside asks for the entrance again', await sees('ENTER THE UNIVERSE', 20_000));

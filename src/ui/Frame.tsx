@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { EVERY_PASSAGE } from '../content/reflections';
 import { music } from '../lib/audio';
+import { HAS_SONG } from '../lib/host';
 import { preload } from '../worlds';
 import { WORLDS, useStore } from '../state/store';
 import { logOut, travel } from '../state/travel';
@@ -205,7 +206,7 @@ export function Frame() {
         )}
       </AnimatePresence>
       <AnimatePresence>{saved && !hidden && <Saved onClose={() => setSaved(false)} />}</AnimatePresence>
-      <Sound />
+      {HAS_SONG && <Sound />}
     </>
   );
 }

@@ -46,6 +46,7 @@
     "scripts": {
         "dev": "concurrently -k -n web,api \"vite\" \"tsx watch server/index.ts\"",
         "build": "tsc && vite build",
+                    "build:pages":  "tsc \u0026\u0026 vite build --mode pages",
         "start": "tsx scripts/start.ts",
         "typecheck": "tsc",
         "test": "tsx --test server/app.test.ts",

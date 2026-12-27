@@ -17,7 +17,11 @@ Open http://localhost:5173. No configuration is needed for development.
 
 ## Publish it
 
-The site and its small server run together as one Node service. A static host such as GitHub Pages is not enough, because codes are checked on the server.
+The site and its small server run together as one Node service. This is the full site.
+
+GitHub Pages can only show files, so it gets a smaller version: all seven places work, but the hidden chapter stays closed because codes are checked on the server. Every push to `main` builds and publishes it through `.github/workflows/static.yml`. To build it yourself, run `npm run build:pages`. Set `PAGES_BASE` if the repository is not called Rumi.
+
+For the full site:
 
 1. Run `npm run secret` twice and set the results as `SESSION_SECRET` and `CODE_PEPPER`. Use your host's environment settings, or copy `.env.example` to `.env`.
 2. Build with `npm ci && npm run build`. Start with `npm start`.
