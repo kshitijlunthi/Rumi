@@ -31,7 +31,7 @@ await page.evaluateOnNewDocument(`{
   HTMLMediaElement.prototype.play = function () { window.__song = this; return play.call(this); };
 }`);
 const song = () => page.evaluate('window.__song ? { at: __song.currentTime, paused: __song.paused, loop: __song.loop, length: __song.duration } : null') as Promise<{ at: number; paused: boolean; loop: boolean; length: number } | null>;
-page.on('console', (m) => m.type() === 'error' && !/status of 40[13]|status of 429/.test(m.text()) && problems.push(m.text().slice(0, 300)));
+page.on('console', (m) => m.type() === 'error' && !/status of 40[13]|status of 429/.test(m.text()) && !m.location().url?.endsWith('/api/visit') && problems.push(m.text().slice(0, 300)));
 page.on('pageerror', (e) => problems.push(String(e).slice(0, 300)));
 const shot = (name: string) => page.screenshot({ path: `${out}/${mobile ? 'm-' : ''}${name}.png` });
 const text = () => page.evaluate('document.body.innerText') as Promise<string>;

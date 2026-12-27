@@ -10,5 +10,5 @@ dist-pages/
 server/private/*
 !server/private/letter.example.json
 
-# Music is not part of this repository: its rights are separate.
-*.mp3
+# The original copy of the song. The site uses public/music/song.mp3.
+/Songgggg.mp3

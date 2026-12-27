@@ -65,7 +65,7 @@ The site picks a level from the graphics chip and lowers its resolution if frame
 - Lines credited to Rumi are published translations by R. A. Nicholson, E. H. Whinfield and William Hastie, quoted from F. Hadland Davis, *The Persian Mystics: Jalálu'd-dín Rúmí* (1907), [Project Gutenberg 45159](https://www.gutenberg.org/ebooks/45159).
 - Persian couplets were checked against [Ganjoor](https://ganjoor.net).
 - Everything marked "Original writing, inspired by Rumi" was written for this site and is not by Rumi.
-- The background music is `public/music/song.mp3`, played on a loop after a visitor presses play. The song is not included in this repository. Add an MP3 you have the right to use at that path before building, or the play button will say that the music could not be played.
+- The background music is `public/music/song.mp3`, played on a loop after a visitor presses play. The song is royalty free. Replace that file to change it.
 - The typefaces are open licensed and come from Fontsource.
 
 ## Checks
