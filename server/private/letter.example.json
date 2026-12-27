@@ -1,0 +1,15 @@
+{
+  "recipientName": "[Friend's Name]",
+  "senderName": "[Your Name]",
+  "letter": [
+    "Dear {recipient},",
+    "I wanted to give you something a little different this birthday.",
+    "Since you appreciate the beauty of words and the thoughts hidden between them, I thought you might enjoy a little universe of your own.",
+    "I hope life continues to surprise you with beautiful moments, peaceful days, unexpected adventures, and people who make your journey meaningful.",
+    "Keep finding magic in the little things. Keep asking questions. Keep discovering yourself.",
+    "And remember, the world is a little more beautiful because you are in it.",
+    "Wishing you a beautiful year ahead.",
+    "Happy Birthday!",
+    "With warmth,\n{sender}"
+  ]
+}

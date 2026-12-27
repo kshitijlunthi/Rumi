@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.log
+
+# Secrets and personal details. Never commit these.
+.env
+.env.*
+!.env.example
+server/private/*
+!server/private/letter.example.json
+
+# Music is not part of this repository: its rights are separate.
+*.mp3
