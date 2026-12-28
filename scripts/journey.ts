@@ -108,6 +108,14 @@ try {
     await page.evaluate(`fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Test Traveller', dob: '1990-01-02' }) })`);
     await page.reload();
     await settled();
+    if (await sees('ENTER THE UNIVERSE', 2500)) {
+      // No server here: come in through the door.
+      await page.type('#name', 'Test Traveller');
+      await page.type('#dob', '02011990');
+      await button('ENTER THE UNIVERSE');
+      await sees('Beyond the self.', 20_000);
+      await sleep(1500);
+    }
   }
 
   if (run('worlds')) {
@@ -189,10 +197,12 @@ try {
   if (run('secret')) {
     await go('garden');
     // Walk to the bed that holds the quiet flower, as a visitor would, then touch it.
-    const found = await page.evaluate(`window.__garden?.findStill?.()`);
+    const helper = await page.evaluate('!!window.__garden');
+    const found = helper ? await page.evaluate(`window.__garden.findStill()`) : true;
     await sleep(4500);
     await shot('still');
-    const at = (await page.evaluate(`window.__garden?.screen?.()`)) as [number, number] | undefined;
+    // A published site has no helper, but the flower can be touched from where the walk begins.
+    const at = (helper ? await page.evaluate(`window.__garden.screen()`) : [488, 440]) as [number, number];
     check('the quiet flower is within reach', found && at);
     if (at) await touch(...at);
     check('touching it opens the gate', await sees('Not every flower blooms for the world to see.'));
@@ -204,6 +214,8 @@ try {
     await page.locator('#code').setWaitForStableBoundingBox(false).fill('testtraveller19900102');
     await button('UNLOCK THE CHAPTER');
     check('the right code reaches the chest', await sees('OPEN YOUR DISCOVERY', 25_000));
+    const kept = (await page.evaluate('JSON.stringify(sessionStorage) + JSON.stringify(localStorage)')) as string;
+    check('name and date are not kept', !/traveller|1990/i.test(kept));
     await settled();
     await sleep(1800);
     await shot('chest');

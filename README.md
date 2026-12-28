@@ -19,7 +19,7 @@ Open http://localhost:5173. No configuration is needed for development.
 
 The site and its small server run together as one Node service. This is the full site.
 
-GitHub Pages can only show files, so it gets a smaller version: all seven places work, but the hidden chapter stays closed because codes are checked on the server. Every push to `main` builds and publishes it through `.github/workflows/static.yml`. To build it yourself, run `npm run build:pages`. Set `PAGES_BASE` if the repository is not called Rumi.
+GitHub Pages can only show files, so it gets a version without the server. Everything works there, including the hidden chapter, with three differences: the code is checked in the visitor's browser, the letter is always the public example, and someone who searches the site's files can find the chapter's text without the code. Use the full site for a private letter. Every push to `main` builds and publishes it through `.github/workflows/static.yml`. To build it yourself, run `npm run build:pages`. Set `PAGES_BASE` if the repository is not called Rumi.
 
 The quickest way to put the full site online is [Render](https://render.com/deploy?repo=https://github.com/kshitijlunthi/Rumi), which reads `render.yaml` and creates the secrets itself. On its free plan the site sleeps after 15 quiet minutes and takes about a minute to wake.
 
@@ -50,10 +50,12 @@ Use the name they will type at the entrance. "Sam" and "Samantha" give different
 
 ## What is private and what is not
 
+These points describe the full site. On GitHub Pages, the name and date never leave the browser. A salted digest of them stays in the tab until it is closed.
+
 - The name and date of birth are sent once, turned into a keyed digest (HMAC-SHA-256) and discarded. They are not stored or logged.
 - The browser holds only a signed cookie that its scripts cannot read. It expires after three hours.
 - The hidden chapter's text is sent only after a correct code. It is not in the browser files.
-- **This source code is public if you publish it.** Anyone reading it can see how a code is formed, and can read the hidden chapter's default text in `server/chapter.ts` and the example letter. They cannot see your secrets, your own letter or anyone's details, as long as those stay in the ignored files.
+- **This source code is public if you publish it.** Anyone reading it can see how a code is formed, and can read the hidden chapter's default text in `server/chapterText.ts` and the example letter. They cannot see your secrets, your own letter or anyone's details, as long as those stay in the ignored files.
 - A name and date of birth can be guessed by someone who knows the person. Treat the code as a surprise, not as protection for sensitive information.
 
 Before the first push, run `git status --ignored` and check that `.env` and `server/private/letter.json` are listed as ignored.
@@ -85,7 +87,7 @@ npx tsx scripts/journey.ts shots secret --mobile
 npx tsx scripts/look.ts shots home garden --tablet
 ```
 
-Set `CHROME` if Chrome is not in its usual Windows location, and `SITE` to test another address. The `secret` part works only on the development site.
+Set `CHROME` if Chrome is not in its usual Windows location, and `SITE` to test another address. The `secret` part clicks the flower from the garden's entrance when it is not on the development site, and needs a wide window for that.
 
 ## Where things are
 

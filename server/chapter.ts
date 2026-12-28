@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { chapterText, signLetter } from './chapterText';
 
 /**
  * Everything the hidden chapter says. It lives on the server and is only sent
@@ -26,23 +27,9 @@ function loadLetter(): string[] {
   const recipient = own?.recipientName || process.env.RECIPIENT_NAME || 'friend';
   const sender = own?.senderName || process.env.SENDER_NAME || 'Someone who is glad you exist';
   const lines = own?.letter ?? fallback?.letter ?? [];
-  return lines.map((l) => l.replaceAll('{recipient}', recipient).replaceAll('{sender}', sender));
+  return signLetter(lines, recipient, sender);
 }
 
 const letter = loadLetter();
 
-export const chapter = {
-  chest: { line: 'Some treasures are not found. They are discovered.', button: 'OPEN YOUR DISCOVERY' },
-  reveal: {
-    title: 'HAPPY BIRTHDAY!',
-    subtitle: 'To a beautiful soul in this endless universe...',
-    paragraphs: [
-      'May your journey always be filled with wonder, your heart with peace, and your soul with the courage to keep discovering the beauty of this universe.',
-      'May you always find poetry in ordinary moments and magic in unexpected places.',
-      'May life surprise you with beautiful chapters, meaningful connections, and countless reasons to smile.',
-      'Some souls make this world a little more beautiful simply by being in it. Yours is one of them.',
-    ],
-  },
-  envelope: 'One last thing... a letter for you.',
-  letter,
-};
+export const chapter = { ...chapterText, letter };

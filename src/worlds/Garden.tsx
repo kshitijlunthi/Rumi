@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef } from 'react';
 import { AdditiveBlending, BufferAttribute, BufferGeometry, CylinderGeometry, DoubleSide, Fog, type Group, LatheGeometry, MathUtils, PlaneGeometry, RingGeometry, ShaderMaterial, TorusGeometry, TubeGeometry, CatmullRomCurve3, Vector2, Vector3, CircleGeometry, BoxGeometry, SphereGeometry } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GARDEN_PASSAGES } from '../content/reflections';
-import { HAS_SERVER } from '../lib/host';
 import { pickOther, rng } from '../lib/random';
 import { signals } from '../state/signals';
 import { useStore } from '../state/store';
@@ -393,20 +392,18 @@ export default function Garden() {
     walker.then = then;
   };
 
-  // Without a server there is nothing to unfold, and this flower speaks like any other.
-  const quiet = (i: number) => HAS_SERVER && !!garden[i]!.still;
   const hot = useRef(false);
   usePick({
     targets: () => (useStore.getState().gate ? [] : garden),
     slack: 0.006,
     onHover: (i) => {
-      hot.current = i >= 0 && quiet(i);
+      hot.current = i >= 0 && !!garden[i]!.still;
     },
     onPick: (i, ray) => {
       const s = useStore.getState();
       if (s.travelling) return;
       if (i >= 0) {
-        if (quiet(i)) s.set({ gate: true, passage: null });
+        if (garden[i]!.still) s.set({ gate: true, passage: null });
         else read(i);
         return;
       }
