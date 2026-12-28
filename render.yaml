@@ -1,0 +1,23 @@
+# Puts the full site, with its server, on Render. Secrets are created there and never appear in this repository.
+services:
+  - type: web
+    name: rumi-universe
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CODE_PEPPER
+        generateValue: true
+      # Asked for during setup. Used in the letter.
+      - key: RECIPIENT_NAME
+        sync: false
+      - key: SENDER_NAME
+        sync: false

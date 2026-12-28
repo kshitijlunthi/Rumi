@@ -21,7 +21,9 @@ The site and its small server run together as one Node service. This is the full
 
 GitHub Pages can only show files, so it gets a smaller version: all seven places work, but the hidden chapter stays closed because codes are checked on the server. Every push to `main` builds and publishes it through `.github/workflows/static.yml`. To build it yourself, run `npm run build:pages`. Set `PAGES_BASE` if the repository is not called Rumi.
 
-For the full site:
+The quickest way to put the full site online is [Render](https://render.com/deploy?repo=https://github.com/kshitijlunthi/Rumi), which reads `render.yaml` and creates the secrets itself. On its free plan the site sleeps after 15 quiet minutes and takes about a minute to wake.
+
+To host the full site anywhere else:
 
 1. Run `npm run secret` twice and set the results as `SESSION_SECRET` and `CODE_PEPPER`. Use your host's environment settings, or copy `.env.example` to `.env`.
 2. Build with `npm ci && npm run build`. Start with `npm start`.
